@@ -1,0 +1,24 @@
+const express = require('express');
+const router = express.Router();
+const Student = require('../models/Student');
+
+// sirf jo fields bheji hain unhi ko update karne ke liye
+router.patch('/:id', async (req, res) => {
+  try {
+    const updated = await Student.findByIdAndUpdate(
+      req.params.id,
+      { $set: req.body },
+      { new: true, runValidators: true }
+    );
+
+    if (!updated) {
+      return res.status(404).json({ message: 'Student nahi mila' });
+    }
+
+    res.status(200).json(updated);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
+module.exports = router;
